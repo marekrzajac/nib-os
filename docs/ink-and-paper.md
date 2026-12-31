@@ -16,8 +16,13 @@ crisp, high-contrast black and white: faint text and lines go dark.
 Some apps only come in a dark theme. **Paper** shows them light, black on white like paper.
 Photos and artwork stay as they are.
 
-![A dark app with Paper on](img/paper.png)
-*A dark-only music app, shown light with Paper.*
+| Paper off | Paper on |
+|---|---|
+| ![TIDAL in its dark theme](img/paper-before.png) | ![TIDAL with Paper on](img/paper-after.png) |
+
+*TIDAL only comes in dark. With **Paper ✓** in the refresh panel, the same screen turns light,
+and the album art keeps its own colours. (Screenshots show colour; the e-ink screen shows it in
+greys.)*
 
 - In the app, **hold the side key** and tap **Paper** in the refresh panel, or
 - choose apps in **nib settings › screen & ink › paper apps**.
