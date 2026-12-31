@@ -94,7 +94,7 @@ Future updating: install the new zip in OrangeFox; no wipe needed!
   default for privacy.) If the app still refuses, it needs real Google apps: see [GAPPS.md](GAPPS.md).
 - **Ad blocking with AdAway:** in Magisk settings turn on **Systemless hosts**, reboot, then install and enable
   AdAway.
-- **Android Auto (wired):** nib settings › android auto shows the apps it needs, each with a button
+- **Android Auto (wired or wireless):** nib settings › android auto shows the apps it needs, each with a button
   to get it from Aurora Store.
 
 ## Known quirks

@@ -1,6 +1,6 @@
 # Android Auto
 
-nib os supports **wired + wireless Android Auto**: plug the phone into your car and your apps appear on the
+nib os supports **wired + wireless Android Auto**: connect the phone to your car and your apps appear on the
 car's screen. The phone's own screen stays off while it runs, so there's no glowing screen in the car.
 
 nib os doesn't include Google's apps, so Android Auto and its helpers are installed from
@@ -18,8 +18,9 @@ nib os doesn't include Google's apps, so Android Auto and its helpers are instal
    - **Google Maps**: navigation on the car screen.
    - **Speech services by Google**: spoken directions.
 3. Come back to the page. Each app now says **installed**.
-4. Plug the phone into the car's USB port with a good data cable. The first time, follow the
-   prompts on the phone and the car screen.
+4. Connect to the car. The first time, follow the prompts on the phone and the car screen.
+   - **Wired:** plug the phone into the car's USB port with a good data cable.
+   - **Wireless:** if your car supports it, pair the phone over Bluetooth from the car's screen.
 
 ## Tips
 - If Aurora Store shows an error or a blank page, try again a little later: its servers are
