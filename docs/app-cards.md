@@ -3,6 +3,7 @@
 Press the **recents** button below the screen to see your recent apps as big cards.
 
 ![App cards](img/app-cards.png)
+
 *The app you came from is the black card. Tap a card to go back to it.*
 
 - **Tap a card** to switch to that app.
