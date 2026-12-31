@@ -9,9 +9,9 @@ no animations, big touch targets, and settings that fit the hardware.
 > **Unofficial.** Not made by or affiliated with Minimal Company. Installing it erases your phone.
 > Be sure to read the whole guide first, and make a backup.
 
-| Refresh panel | Quick settings | Settings | Lock screen |
+| Home | Quick settings | nib settings | Lock screen |
 |---|---|---|---|
-| ![](screenshots/refresh-panel.png) | ![](screenshots/quick-settings.png) | ![](screenshots/settings.png) | ![](screenshots/lock.png) |
+| ![](screenshots/home.png) | ![](screenshots/quick-settings.png) | ![](screenshots/nib-settings.png) | ![](screenshots/lock.png) |
 
 **See more:** [Before and after](docs/before-after.md), Minimal's Android next to nib os.
 

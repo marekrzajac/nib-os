@@ -5,6 +5,9 @@ All of nib os's own settings live in one place: **nib settings**, at the top of 
 ![Settings with nib settings at the top](img/settings.png)
 *nib settings comes first: screen, light, keys and calls.*
 
+![nib settings](img/nib-settings.png)
+*Each row says what's set now: the refresh mode, the light level.*
+
 What's inside:
 - **screen & ink**: refresh modes, per-app modes, fast while scrolling, auto clean, Ink and Paper
   ([refresh panel](refresh-panel.md), [Ink and Paper](ink-and-paper.md)).

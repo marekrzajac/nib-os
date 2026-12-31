@@ -25,4 +25,4 @@ Four presets sit along the top: **Off**, **Night**, **Reading** and **Day**.
 So you can set the sliders just how you like them for reading in bed, then hold **Night** to keep it.
 
 ![Saving a preset](img/light-preset.png)
-*Hold a preset to save your current light into it.*
+*Hold a preset to save your current light into it. A message confirms it: "Saved current light to Day".*

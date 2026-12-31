@@ -6,9 +6,6 @@ Two ways to make apps easier to read on e-ink.
 Many apps use light grey text and thin lines that look faint on e-ink. **Ink** turns them into
 crisp, high-contrast black and white: faint text and lines go dark.
 
-![An app before and after Ink](img/ink-before-after.png)
-*Left: normal. Right: with Ink.*
-
 - **nib settings › screen & ink › ink all apps** turns it on everywhere, or
 - **ink apps** lets you choose just the apps you want.
 
