@@ -4,6 +4,7 @@ The MP01's keys can do more than their labels say. Everything here is in
 **nib settings › keys & keyboard**.
 
 ![keys & keyboard settings](img/keys-settings.png)
+
 *Each row shows what the key does now: here the side key's press, double-press and hold.*
 
 ## The side key
@@ -18,6 +19,7 @@ Tap any of them to choose something else: a screenshot, the app cards, the torch
 page down, or **open an app** of your choice.
 
 ![Choosing an action](img/key-actions.png)
+
 *The common actions come first, with the current one in black. **open an app…** and **more actions…** have the rest.*
 
 ## The keyboard
