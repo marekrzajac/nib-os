@@ -10,9 +10,10 @@ apps yourself from MindTheGapps, and the installer takes them from there.
 ## What you need
 - nib os installed, and OrangeFox for the MP01.
 - `nib-gapps-1.1.zip` from this repo's Releases.
-- **MindTheGapps for Android 17, arm64**, from MindTheGapps' official download page
-  <!-- TODO: link the official page once verified -->. Check its checksum against the one on the
-  download page.
+- **MindTheGapps for Android 17, arm64**, from MindTheGapps' releases on GitHub
+  ([MindTheGapps/17.0.0-arm64](https://github.com/MindTheGapps/17.0.0-arm64/releases)).
+  Tested with `MindTheGapps-17.0.0-arm64-20261127_104311.zip`, SHA-256
+  `3e4cbb79d9b5caf74ebbbfaacf2097a59c48ad9432eaeff4c879842fda3bbd75`.
 
 ## Install
 1. Copy the **MindTheGapps zip** into the **top folder** of your phone's internal storage (where
