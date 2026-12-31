@@ -2,7 +2,7 @@
 
 # nib os
 
-Welcome to a  calm, paper-like Android build for the **Minimal Phone (MP01)** 🎉
+Welcome to a calm, paper-like Android build for the **Minimal Phone (MP01)** 🎉
 nib os is based on LineageOS 24 and made for the MP01's e-ink screen and keyboard: pure black and white,
 no animations, big touch targets, and settings that fit the hardware.
 
@@ -19,39 +19,59 @@ no animations, big touch targets, and settings that fit the hardware.
 **Made for e-ink**
 - Everything in pure black and white, with soft 1-bit dither shadows instead of greys.
 - No animations; screens appear at once and the panel refreshes cleanly to your preferences.
-- Save Per-app refresh modes (clear, balanced, smooth, fast) from the Refresh panel.
-- **Ink**: make apps sharper, higher-contrast text - for all apps or the ones you choose.
-- **Paper**: dark-only apps magically turn light, (finally, light theme tidal).
-- Options for faster refresh while scrolling and auto clean after a few gestures (optional).
+- Save per-app refresh modes (clear, balanced, smooth, fast) from the Refresh panel.
+- **Ink**: sharper, higher-contrast text, for all apps or just the ones you choose.
+- **Paper**: dark-only apps magically turn light (finally, a light TIDAL!).
+- Optional faster refresh while scrolling, and an auto clean after a few gestures.
 
 **Made for the MP01's physical keyboard**
-- Back, home and recents on the keys below the screen - no edge swipes are on by default.
+- Back, home and recents on the keys below the screen, with no edge swipes by default.
 - Customize the side key, emoji key and recents key to any action or app you want!
-- Integrated HeliBoard keyboard - a slim toolbar is above the hardware keys, with custom panels for e-ink symbols and emoji panel.
-- Set your own user preferences for Keyboard light, front light and warmth in one Light panel.
+- Integrated HeliBoard keyboard: a slim toolbar above the hardware keys, with e-ink symbol and emoji panels.
+- Keyboard light, front light and warmth together in one Light panel.
 
 **Calm everyday parts**
-- A single quiet notification shade - no swiping guesses needed. 
-- A six-tile row quick settings and editor.
-- Volume in as fine steps as you pick (choose how percent each key press moves in settings).
-- A clear, human finger sized PIN pad for unlocking!
-- Calls over VoLTE work out of the box on carriers without 3G ( Tested on Verizon ).
-- Android Auto support natively (wired), with a helper setup in settings. Display off working perfectly with android auto, no more glowing screen.
+- A single quiet notification shade, no swiping guesses needed.
+- A six-tile quick settings row, with an editor to pick your own.
+- Volume in steps as fine as you like (choose how many percent each key press moves).
+- A clear, finger-sized PIN pad for unlocking!
+- Calls over VoLTE work out of the box on carriers without 3G (tested on Verizon).
+- Android Auto support built in (wired), with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
+
+**Little things we fixed and polished**
+- Lock screen in pure white, with an outlined PIN or password box, and optional unlock without
+  pressing OK for 6+ digit PINs. Music controls on the lock screen too.
+- Volume keys control your music by default, and the volume level sits in a circle on the slider.
+- Notifications can't be swiped away by accident: each one has its own button, plus a big
+  Clear all.
+- Power menu over a soft dither instead of a black overlay, and an optional "advanced restart" to
+  reboot straight to recovery.
+- Gentle by default: no touch vibration (switch it on in sound & vibration), and the keyboard light
+  starts on for typing in the dark.
+- Outlined, high-contrast copy / paste pop-ups, Files app and Seedvault restyled for e-ink.
+- A setup that flows: restore your apps while you keep going, mobile data on from the start,
+  fingerprint without typing your PIN twice, and a light theme all the way through.
+- A calls & data page: VoLTE on by default, plus optional "refresh calling" and modem restart
+  fixes for networks that drop calls.
+- inkOS home gestures work right away, and a nib boot animation that fills like a bowl of water.
+- Its own **OrangeFox recovery** in the same e-ink style, with Magisk built in and your PIN to
+  unlock backups.
 
 **Your apps, your choice**
 - No Google apps preinstalled. microG, Aurora Store, Droid-ify, Firefox and inkOS (home) are included.
-- Seedvault backups (bring your apps over from Minimal's Android) - Experimental and restore can be silly with notification permissions. But it did work for me!
-- Optional: install Magisk and root from the Orangefox recovery. 
+- Seedvault backups: bring your apps over from Minimal's Android (experimental, see Known quirks). It did work for me!
+- Optional: install Magisk for root, straight from the OrangeFox recovery.
 - Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)).
 
 ## How to Install
 
-You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** (see the orangefox-mp01 repo), and about an hour of time ( for backups and restore ).
+You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** (see the orangefox-mp01 repo), and about an hour of time (for backups and restore).
 
 1. Back up your phone (Seedvault for apps, and copy your files off your internal storage). This will wipe your phone and files!
-2. Consider removing the pin security on your phone, to make the Google FRP process easier later.
-3. Flash OrangeFox for the MP01 to `vendor_boot_a`.
-4. Copy `nibos-17-v1.0-mp01-flashable.zip` to the SD card.
+2. On Minimal's Android, remove your Google account and screen lock first. That keeps Google's
+   factory reset protection (FRP) from asking for your old PIN after the install.
+3. Flash OrangeFox for the MP01 to `vendor_boot_a` (steps in the orangefox-mp01 repo).
+4. Copy `nibos-17-v1.0-mp01-flashable.zip` to a microSD card (internal storage gets wiped in step 5).
 5. In OrangeFox: **Install** the zip, then **Wipe → Format Data**.
 6. Reboot, go through setup, and restore your Seedvault backup if you have one saved somewhere else - not on the internal storage you just wiped.
 
@@ -70,6 +90,8 @@ Future updating: install the new zip in OrangeFox; no wipe needed!
 
 ## Known quirks
 - Google Wallet tap-to-pay needs the optional Google apps and Magisk ([GAPPS.md](GAPPS.md)).
+- Seedvault restore is experimental: some apps come back without their sign-ins or notification
+  permission. Check those apps after restoring.
 - After a Format Data, the first boot asks for your previous PIN once (Google's factory reset
   protection). Enter it and it won't ask again.
 
