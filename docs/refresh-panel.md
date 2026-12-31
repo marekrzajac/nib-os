@@ -4,6 +4,7 @@ E-ink screens can redraw in different ways: cleaner but slower, or quicker with 
 The refresh panel lets you pick how the app you're looking at redraws, and see the change live.
 
 ![The refresh panel over an app](img/refresh-panel.png)
+
 *The panel slides up over the app you're using (here, the inkOS home screen). The app's name is at the top, and **Default ✓** shows it follows the default mode.*
 
 ## Open it
