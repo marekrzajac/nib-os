@@ -1,4 +1,4 @@
-<p align="center"><img src="screenshots/nib-mark.png" width="140" alt="nib os mark"></p>
+<p align="center"><img src="screenshots/nib-mark-circle.png" width="160" alt="nib os mark"></p>
 
 # nib os
 
