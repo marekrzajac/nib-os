@@ -35,9 +35,7 @@ expects a phone with a **locked bootloader**. nib os needs an unlocked bootloade
 says the device can't be set up for tap to pay.
 
 Some people report getting further with extra community tools that change how the phone answers
-Google's hardware checks. Those methods go beyond what nib os supports: they rely on signing keys
-from other manufacturers' devices, which Google can switch off at any time. nib os doesn't include,
-support or link them.
+Google's hardware checks. They rely on signing keys from other manufacturers' devices, which Google can switch off at any time. nib os doesn't include them by default but community ideas are out there for fixes.
 
 ## Updating nib os
 Every nib os update replaces the system partition, which removes nib gapps again.
