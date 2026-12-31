@@ -1,7 +1,6 @@
 # How-to guides
 
 - [nib settings](nib-settings.md): where everything lives.
-
 - [The refresh panel](refresh-panel.md): how the screen redraws, per app.
 - [Front light, warmth and keyboard light](light.md): the Light panel and presets.
 - [Ink and Paper](ink-and-paper.md): sharper apps, and dark apps turned light.
