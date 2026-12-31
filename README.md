@@ -38,24 +38,17 @@ no animations, big touch targets, and settings that fit the hardware.
 - Calls over VoLTE work out of the box on carriers without 3G (tested on Verizon).
 - Android Auto support built in (wired), with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
 
-**Little things we fixed and polished**
-- Lock screen in pure white, with an outlined PIN or password box, and optional unlock without
-  pressing OK for 6+ digit PINs. Music controls on the lock screen too.
-- Volume keys control your music by default, and the volume level sits in a circle on the slider.
-- Notifications can't be swiped away by accident: each one has its own button, plus a big
+**Little things fixed and polished**
+- Eink layouts optimized throughout android: lock screen, qs panels, inputs, media controls, and more!
+- Notifications can't be swiped away by accident: each one has its own close button, plus a big
   Clear all.
-- Power menu over a soft dither instead of a black overlay, and an optional "advanced restart" to
-  reboot straight to recovery.
-- Gentle by default: no touch vibration (switch it on in sound & vibration), and the keyboard light
+- Optional "advanced restart" to reboot straight to recovery.
+- Gentle feedback by default: no touch vibration (switch it on in sound & vibration), and the keyboard light
   starts on for typing in the dark.
 - Outlined, high-contrast copy / paste pop-ups, Files app and Seedvault restyled for e-ink.
-- A setup that flows: restore your apps while you keep going, mobile data on from the start,
-  fingerprint without typing your PIN twice, and a light theme all the way through.
-- A calls & data page: VoLTE on by default, plus optional "refresh calling" and modem restart
-  fixes for networks that drop calls.
-- inkOS home gestures work right away, and a nib boot animation that fills like a bowl of water.
-- Its own **OrangeFox recovery** in the same e-ink style, with Magisk built in and your PIN to
-  unlock backups.
+- A calls & data page: VoLTE is on by default, plus optional "refresh calling" and modem restart
+  fixes in settings for networks that drop calls.
+- Its own **OrangeFox recovery** in the same e-ink friendly style, with Magisk install built in.
 
 **Your apps, your choice**
 - No Google apps preinstalled. microG, Aurora Store, Droid-ify, Firefox and inkOS (home) are included.
