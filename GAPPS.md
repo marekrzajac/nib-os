@@ -1,10 +1,7 @@
 # Google apps on nib os (optional)
 
-> **Coming soon.** nib gapps is still being tested on the phone and isn't in the Releases yet.
-
 nib os comes **without Google apps**. microG stands in for Google Play services, and that's enough
-for most apps. Some apps need the real thing, though: **Google Wallet** tap-to-pay, and a few apps
-that check your phone with Play Integrity.
+for most apps. Some apps work better with the real thing.
 
 **nib gapps** is a small installer that adds the real Google Play services, Play Store and Google
 Services Framework to nib os. It doesn't contain any Google files itself: you download Google's
@@ -30,15 +27,16 @@ apps yourself from MindTheGapps, and the installer takes them from there.
    - set microG aside.
 5. Reboot. The first boot takes a little longer.
 
-## For Google Wallet
-Wallet also needs your phone to pass Google's device check. With **Magisk** (OrangeFox → Fox Addons
-→ Magisk):
-- turn on **Zygisk** and the **DenyList**,
-- install the **nib wallet helper** module from this repo's Releases. It adds Play Integrity Fork
-  and puts Wallet and the Google apps on the DenyList.
+## About Google Wallet tap to pay
+Tap to pay needs Google's **Device integrity** check to pass. On Android 13 and newer, that check
+expects a phone with a **locked bootloader**. nib os needs an unlocked bootloader, so with nib gapps
+(and even with Magisk and Play Integrity Fork) the MP01 reaches **Basic integrity** only, and Wallet
+says the device can't be set up for tap to pay.
 
-nib os doesn't include, and this guide doesn't cover, "keybox" files or anything aimed at
-*strong* integrity.
+Some people report getting further with extra community tools that change how the phone answers
+Google's hardware checks. Those methods go beyond what nib os supports: they rely on signing keys
+from other manufacturers' devices, which Google can switch off at any time. nib os doesn't include,
+support or link them.
 
 ## Updating nib os
 Every nib os update replaces the system partition, which removes nib gapps again.

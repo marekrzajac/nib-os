@@ -95,7 +95,7 @@ Future updating: install the new zip in OrangeFox; no wipe needed!
   to get it from Aurora Store.
 
 ## Known quirks
-- Google Wallet tap-to-pay needs the optional Google apps and Magisk ([GAPPS.md](GAPPS.md)).
+- Google Wallet tap to pay isn't possible on an unlocked phone: it needs Google's Device integrity, which expects a locked bootloader ([more](GAPPS.md#about-google-wallet-tap-to-pay)).
 - Seedvault restore is experimental: some apps come back without their sign-ins or notification
   permission. Check those apps after restoring.
 - After a Format Data, the first boot asks for your previous PIN once (Google's factory reset
