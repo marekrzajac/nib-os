@@ -7,6 +7,7 @@ nib os doesn't include Google's apps, so Android Auto and its helpers are instal
 **Aurora Store** the first time. nib settings has a page that does the looking up for you.
 
 ![The android auto page in nib settings](img/android-auto.png)
+
 *Each app it needs, with **get** to install it, or **installed** once it's there (as here).*
 
 ## Set it up
