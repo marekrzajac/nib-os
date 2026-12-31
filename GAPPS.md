@@ -1,5 +1,7 @@
 # Google apps on nib os (optional)
 
+> **Coming soon.** nib gapps is still being tested on the phone and isn't in the Releases yet.
+
 nib os comes **without Google apps**. microG stands in for Google Play services, and that's enough
 for most apps. Some apps need the real thing, though: **Google Wallet** tap-to-pay, and a few apps
 that check your phone with Play Integrity.

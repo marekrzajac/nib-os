@@ -77,7 +77,7 @@ You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** (se
 2. On Minimal's Android, remove your Google account and screen lock first. That keeps Google's
    factory reset protection (FRP) from asking for your old PIN after the install.
 3. Flash OrangeFox for the MP01 to `vendor_boot_a` (steps in the orangefox-mp01 repo).
-4. Copy `nibos-17-v1.0-mp01-flashable.zip` to a microSD card (internal storage gets wiped in step 5).
+4. Copy `nibos-17-v1.0.1-mp01-flashable.zip` (from [Releases](../../releases)) to a microSD card (internal storage gets wiped in step 5).
 5. In OrangeFox: **Install** the zip, then **Wipe → Format Data**.
 6. Reboot, go through setup, and restore your Seedvault backup if you have one saved somewhere else - not on the internal storage you just wiped.
 
