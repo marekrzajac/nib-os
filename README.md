@@ -107,6 +107,6 @@ The easiest way back is the OrangeFox backup you made before installing: **Resto
 **Vendor_boot** if you want to keep OrangeFox. Without a backup, flash Minimal's own images with fastboot.
 
 ## Credits and licences
-The Minimal Company · LineageOS · TrebleDroid (phh) · HeliBoard · inkOS · microG · Aurora Store · Droid-ify · Firefox ·
-Seedvault · Phosphor Icons (MIT) · Adwaita Sans (OFL) · Noto Emoji (OFL) · Momo Trust Display (OFL).
-Source for our changes: [source/](source/) (HeliBoard patch, GPL-3.0); more to follow. nib os is not affiliated with any of these projects.
+nib os is built on LineageOS, TrebleDroid and AOSP, and includes inkOS, HeliBoard, Droid-ify, Aurora Store,
+Firefox, microG and Seedvault. Versions, licences and sources are in [CREDITS.md](CREDITS.md).
+Thank you to The Minimal Company for the MP01. nib os is not affiliated with any of these projects.
