@@ -1,5 +1,6 @@
 # How-to guides
 
+- [Before and after](before-after.md): Minimal's Android next to nib os.
 - [nib settings](nib-settings.md): where everything lives.
 - [The refresh panel](refresh-panel.md): how the screen redraws, per app.
 - [Front light, warmth and keyboard light](light.md): the Light panel and presets.
