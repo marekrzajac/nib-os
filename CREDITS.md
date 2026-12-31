@@ -3,6 +3,11 @@
 nib os stands on the work of many open-source projects. Thank you to all of them.
 nib os is unofficial and not affiliated with any of the projects below, or with Minimal Company.
 
+## Made by
+nib os is made by [marekrzajac](https://github.com/marekrzajac), together with
+[Claude Code](https://claude.com/claude-code) (Anthropic's AI coding assistant), which helped write the
+code and guides.
+
 ## The base
 | Project | What it does in nib os | Licence | Source |
 |---|---|---|---|
