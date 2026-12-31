@@ -4,6 +4,7 @@ The MP01 has a front light for the screen (with a warm tone for evenings) and a 
 keyboard. nib os keeps all three in one **Light panel**.
 
 ![The Light panel](img/light-panel.png)
+
 *Presets along the top, then the three sliders. **All settings** opens nib settings › front light.*
 
 ## Open it
@@ -25,4 +26,5 @@ Four presets sit along the top: **Off**, **Night**, **Reading** and **Day**.
 So you can set the sliders just how you like them for reading in bed, then hold **Night** to keep it.
 
 ![Saving a preset](img/light-preset.png)
+
 *Hold a preset to save your current light into it. A message confirms it: "Saved current light to Day".*
