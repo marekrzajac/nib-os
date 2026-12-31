@@ -9,9 +9,9 @@ no animations, big touch targets, and settings that fit the hardware.
 > **Unofficial.** Not made by or affiliated with Minimal Company. Installing it erases your phone.
 > Be sure to read the whole guide first, and make a backup.
 
-| Home | Quick settings | nib settings | Lock screen | PIN pad |
-|---|---|---|---|---|
-| ![](screenshots/home.png) | ![](screenshots/quick-settings.png) | ![](screenshots/nib-settings.png) | ![](screenshots/lock.png) | ![](screenshots/lock-pin.png) |
+| Home | Quick settings | nib settings | Lock screen | PIN pad | Call keypad |
+|---|---|---|---|---|---|
+| ![](screenshots/home.png) | ![](screenshots/quick-settings.png) | ![](screenshots/nib-settings.png) | ![](screenshots/lock.png) | ![](screenshots/lock-pin.png) | ![](screenshots/keypad.png) |
 
 **See more:** [Before and after](docs/before-after.md), Minimal's Android next to nib os.
 
@@ -21,6 +21,7 @@ no animations, big touch targets, and settings that fit the hardware.
 - Everything in pure black and white, with soft 1-bit dither shadows instead of greys.
 - No animations; screens appear at once and the panel refreshes cleanly to your preferences.
 - Save per-app refresh modes (clear, balanced, smooth, fast) from the Refresh panel.
+- **App size**: make any app small, normal, large or larger, and it stays that way.
 - **Ink**: sharper, higher-contrast text, for all apps or just the ones you choose.
 - **Paper**: dark-only apps magically turn light (finally, a light TIDAL!).
 - Optional faster refresh while scrolling, and an auto clean after a few gestures.
@@ -36,6 +37,7 @@ no animations, big touch targets, and settings that fit the hardware.
 - A six-tile quick settings row, with an editor to pick your own.
 - Volume in steps as fine as you like (choose how many percent each key press moves).
 - A clear, finger-sized PIN pad for unlocking!
+- A phone app made for e-ink: clear call buttons, bold tabs, and a big keypad with a grid.
 - Calls over VoLTE work out of the box on carriers without 3G (tested on Verizon).
 - Android Auto support built in (wired), with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
 
@@ -60,7 +62,7 @@ no animations, big touch targets, and settings that fit the hardware.
 
 ## How-to guides
 - [nib settings](docs/nib-settings.md): where everything lives
-- [The refresh panel](docs/refresh-panel.md): how the screen redraws, per app
+- [The refresh panel](docs/refresh-panel.md): how the screen redraws and how big things are, per app
 - [Front light, warmth and keyboard light](docs/light.md)
 - [Ink and Paper](docs/ink-and-paper.md): sharper apps, and dark apps turned light
 - [Quick settings and notifications](docs/quick-settings.md)
@@ -78,7 +80,7 @@ You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** ([o
 2. On Minimal's Android, remove your Google account and screen lock first. That keeps Google's
    factory reset protection (FRP) from asking for your old PIN after the install.
 3. Flash OrangeFox for the MP01 to `vendor_boot_a` (steps in the [orangefox-mp01 repo](https://github.com/marekrzajac/orangefox-mp01)).
-4. Copy `nibos-17-v1.0.1-mp01-flashable.zip` (from [Releases](../../releases)) to a microSD card (internal storage gets wiped in step 5).
+4. Copy `nibos-17-v1.1-mp01-flashable.zip` (from [Releases](../../releases)) to a microSD card (internal storage gets wiped in step 5).
 5. In OrangeFox: **Install** the zip, then **Wipe → Format Data**.
 6. Reboot, go through setup, and restore your Seedvault backup if you have one saved somewhere else - not on the internal storage you just wiped.
 
