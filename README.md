@@ -39,7 +39,7 @@ no animations, big touch targets, and settings that fit the hardware.
 - A clear, finger-sized PIN pad for unlocking!
 - A phone app made for e-ink: clear call buttons, bold tabs, and a big keypad with a grid.
 - Calls over VoLTE work out of the box on carriers without 3G (tested on Verizon).
-- Android Auto support built in (wired), with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
+- Android Auto support built in, with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
 
 **Little things fixed and polished**
 - Working NFC connections ( not Google Pay without your own community project workarounds 😉 )
