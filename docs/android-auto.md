@@ -1,6 +1,6 @@
 # Android Auto
 
-nib os supports **wired Android Auto**: plug the phone into your car and your apps appear on the
+nib os supports **wired + wireless Android Auto**: plug the phone into your car and your apps appear on the
 car's screen. The phone's own screen stays off while it runs, so there's no glowing screen in the car.
 
 nib os doesn't include Google's apps, so Android Auto and its helpers are installed from
