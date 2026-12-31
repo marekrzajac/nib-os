@@ -21,7 +21,6 @@ close it.
 and white, so they stay crisp on e-ink.*
 
 ## Tips
-- The slim keyboard toolbar above the keys shows word suggestions as you type.
 - The emoji key can do something else if you prefer: nib settings › keys & keyboard › emoji key.
 - How **alt** works (tap + lock, or hold) is in nib settings › keys & keyboard › alt key
   ([more](keys.md)).
