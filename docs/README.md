@@ -6,4 +6,5 @@
 - [Ink and Paper](ink-and-paper.md): sharper apps, and dark apps turned light.
 - [Quick settings and notifications](quick-settings.md): the six tiles, editing them, and notifications.
 - [App cards](app-cards.md): your recent apps, without swipes.
+- [Symbols and emoji](keyboard.md): the symbols and emoji panels.
 - [Keys and buttons](keys.md): the side key, alt and emoji keys, and the buttons below the screen.
