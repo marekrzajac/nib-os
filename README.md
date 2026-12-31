@@ -40,6 +40,7 @@ no animations, big touch targets, and settings that fit the hardware.
 - Android Auto support built in (wired), with a helper page in settings. The phone screen stays off while it runs, so no more glowing screen.
 
 **Little things fixed and polished**
+- Working NFC connections ( not Google Pay without your own community project workarounds 😉 )
 - Eink layouts optimized throughout android: lock screen, qs panels, inputs, media controls, and more!
 - Notifications can't be swiped away by accident: each one has its own close button, plus a big
   Clear all.
