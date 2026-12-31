@@ -56,6 +56,9 @@ no animations, big touch targets, and settings that fit the hardware.
 - Optional: install Magisk for root, straight from the OrangeFox recovery.
 - Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)).
 
+## How-to guides
+See [docs/](docs/README.md): the refresh panel, the Light panel, Ink and Paper, and the keys.
+
 ## How to Install
 
 You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** (see the orangefox-mp01 repo), and about an hour of time (for backups and restore).

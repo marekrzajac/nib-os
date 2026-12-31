@@ -1,0 +1,7 @@
+# How-to guides
+
+- [The refresh panel](refresh-panel.md): how the screen redraws, per app.
+- [Front light, warmth and keyboard light](light.md): the Light panel and presets.
+- [Ink and Paper](ink-and-paper.md): sharper apps, and dark apps turned light.
+- [Quick settings and notifications](quick-settings.md): the six tiles, editing them, and notifications.
+- [Keys and buttons](keys.md): the side key, alt and emoji keys, and the buttons below the screen.
