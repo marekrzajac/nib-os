@@ -1,0 +1,665 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 0d4dcaf..487d984 100755
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -83,12 +83,13 @@ android {
+             path = File("src/main/jni/Android.mk")
+         }
+     }
+-    ndkVersion = "28.0.13004108"
++    ndkVersion = "28.2.13676358"
+ 
+     packaging {
+         jniLibs {
+-            // shrinks APK by 3 MB, zipped size unchanged
+-            useLegacyPackaging = true
++            // nib os: uncompressed, so the system-image copy loads them straight from the APK
++            // (upstream: compressed, shrinks the APK by 3 MB)
++            useLegacyPackaging = false
+         }
+     }
+ 
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/KeyboardSwitcher.java b/app/src/main/java/helium314/keyboard/keyboard/KeyboardSwitcher.java
+index 13d1bab..ce2b10e 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/KeyboardSwitcher.java
++++ b/app/src/main/java/helium314/keyboard/keyboard/KeyboardSwitcher.java
+@@ -67,6 +67,8 @@ public final class KeyboardSwitcher {
+ 
+     private InputView mCurrentInputView;
+     private KeyboardWrapperView mKeyboardViewWrapper;
++    private helium314.keyboard.latin.common.NibSymbolsView mNibSymbols;
++    private View mNibShadow;
+     private View mMainKeyboardFrame;
+     private MainKeyboardView mKeyboardView;
+     private EmojiPalettesView mEmojiPalettesView;
+@@ -243,7 +245,17 @@ public final class KeyboardSwitcher {
+         // @see #getVisibleKeyboardView() and
+         // @see LatinIME#onComputeInset(android.inputmethodservice.InputMethodService.Insets)
+         mMainKeyboardFrame.setVisibility(visibility);
+-        mKeyboardViewWrapper.setVisibility(Settings.getInstance().readShowToolbarOnly() ? View.GONE : View.VISIBLE);
++        // nib os: "toolbar only" hides the letter keyboard (the hardware keys type), but symbols asked
++        // for with a hardware key (sym) still need to show.
++        final boolean nibSym = Settings.getInstance().readShowToolbarOnly()
++                && toggleState == KeyboardSwitchState.SYMBOLS_SHIFTED;
++        mKeyboardViewWrapper.setVisibility(Settings.getInstance().readShowToolbarOnly() && !nibSym
++                ? View.GONE : View.VISIBLE);
++        if (mNibSymbols != null) mNibSymbols.setVisibility(nibSym ? View.VISIBLE : View.GONE);
++        if (nibSym) mKeyboardView.setVisibility(View.GONE);
++        // The symbols panel is its own sheet: no suggestion strip above it.
++        if (nibSym) mStripContainer.setVisibility(View.GONE);
++        nibShadow(nibSym);
+         mEmojiPalettesView.setVisibility(View.GONE);
+         mEmojiPalettesView.stopEmojiPalettes();
+         mEmojiTabStripView.setVisibility(View.GONE);
+@@ -253,6 +265,16 @@ public final class KeyboardSwitcher {
+         mClipboardHistoryView.stopClipboardHistory();
+     }
+ 
++    /** nib os: the dither shadow above floating panels (and the sheet corners that meet it). */
++    private void nibShadow(boolean on) {
++        helium314.keyboard.latin.common.NibStyle.castShadow = on;
++        if (mNibShadow != null) mNibShadow.setVisibility(on ? View.VISIBLE : View.GONE);
++        if (mSuggestionStripView != null) mSuggestionStripView.invalidate();
++        if (mEmojiTabStripView != null) mEmojiTabStripView.invalidate();
++        if (mClipboardStripView != null) mClipboardStripView.invalidate();
++        if (mNibSymbols != null) mNibSymbols.invalidate();
++    }
++
+     public void toggleLayout(@NonNull LayoutDirective.Utility layout, int autoCapsFlags, @Nullable RecapitalizeMode recapitalizeMode) {
+         mState.toggleLayout(layout, autoCapsFlags, recapitalizeMode);
+     }
+@@ -279,6 +301,8 @@ public final class KeyboardSwitcher {
+     }
+ 
+     public KeyboardSwitchState getKeyboardSwitchState() {
++        // nib os: the Sym panel replaces the (hidden) keyboard view, so check it first.
++        if (mNibSymbols != null && mNibSymbols.isShown()) return KeyboardSwitchState.SYMBOLS_SHIFTED;
+         boolean hidden = !isShowingEmojiPalettes() && !isShowingClipboardHistory()
+                 && (mKeyboardLayoutSet == null
+                 || mKeyboardView == null
+@@ -299,6 +323,11 @@ public final class KeyboardSwitcher {
+         KeyboardSwitchState currentState = getKeyboardSwitchState();
+         Log.w(TAG, "onToggleKeyboard() : Current = " + currentState + " : Toggle = " + toggleState);
+         if (currentState == toggleState) {
++            if (Settings.getInstance().readShowToolbarOnly()) {
++                // nib os: the same key closes its panel and leaves the toolbar above the hardware keys.
++                resetKeyboardStateToAlphabet();
++                return;
++            }
+             mLatinIME.stopShowingInputView();
+             mLatinIME.hideWindow();
+             resetKeyboardStateToAlphabet();
+@@ -568,6 +597,31 @@ public final class KeyboardSwitcher {
+         mSuggestionStripView = mCurrentInputView.findViewById(R.id.suggestion_strip_view);
+         mStripContainer = mCurrentInputView.findViewById(R.id.strip_container);
+         mBackgroundGatheringIndicator = mCurrentInputView.findViewById(R.id.backgroundGatheringIndicator);
++        // nib os: the Sym panel sits where the keyboard would, shown instead of the symbols layout
++        // when only the toolbar shows (the hardware keys type everything else).
++        mNibSymbols = new helium314.keyboard.latin.common.NibSymbolsView(mThemeContext,
++                text -> { mLatinIME.mKeyboardActionListener.onTextInput(text); return kotlin.Unit.INSTANCE; });
++        mNibSymbols.setVisibility(View.GONE);
++        // nib os: the dither shadow just above the keyboard frame while a panel floats (symbols,
++        // emoji, clipboard). It sits above the IME's touchable area, so taps there reach the app.
++        final int shadowH = (int) (24 * mThemeContext.getResources().getDisplayMetrics().density);
++        mNibShadow = new helium314.keyboard.latin.common.NibStyle.ShadowBand(mThemeContext);
++        mNibShadow.setVisibility(View.GONE);
++        final android.widget.FrameLayout.LayoutParams slp = new android.widget.FrameLayout.LayoutParams(
++                android.view.ViewGroup.LayoutParams.MATCH_PARENT, shadowH, android.view.Gravity.BOTTOM);
++        mCurrentInputView.addView(mNibShadow, 0, slp);
++        mMainKeyboardFrame.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
++            android.widget.FrameLayout.LayoutParams lp =
++                    (android.widget.FrameLayout.LayoutParams) mNibShadow.getLayoutParams();
++            if (lp.bottomMargin != b - t) {
++                lp.bottomMargin = b - t;
++                mNibShadow.post(() -> mNibShadow.setLayoutParams(lp));
++            }
++        });
++        // Inside the wrapper (like the emoji palette): the IME's touch area and insets follow it.
++        mKeyboardViewWrapper.addView(mNibSymbols, 1,
++                new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
++                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+ 
+         prefs.registerOnSharedPreferenceChangeListener(mSuggestionStripView);
+         prefs.registerOnSharedPreferenceChangeListener(mClipboardHistoryView);
+@@ -647,6 +701,10 @@ public final class KeyboardSwitcher {
+             if (DEBUG_ACTION) {
+                 Log.d(TAG, "setEmojiKeyboard");
+             }
++            // nib os: in "toolbar only" mode the wrapper is hidden; the panel lives inside it.
++            mKeyboardViewWrapper.setVisibility(View.VISIBLE);
++            if (mNibSymbols != null) mNibSymbols.setVisibility(View.GONE);
++            nibShadow(true);
+             mMainKeyboardFrame.setVisibility(View.VISIBLE);
+             // The visibility of {@link #mKeyboardView} must be aligned with {@link #MainKeyboardFrame}.
+             // @see #getVisibleKeyboardView() and
+@@ -667,6 +725,10 @@ public final class KeyboardSwitcher {
+             if (DEBUG_ACTION) {
+                 Log.d(TAG, "setClipboardKeyboard");
+             }
++            // nib os: in "toolbar only" mode the wrapper is hidden; the panel lives inside it.
++            mKeyboardViewWrapper.setVisibility(View.VISIBLE);
++            if (mNibSymbols != null) mNibSymbols.setVisibility(View.GONE);
++            nibShadow(true);
+             mMainKeyboardFrame.setVisibility(View.VISIBLE);
+             // The visibility of {@link #mKeyboardView} must be aligned with {@link #MainKeyboardFrame}.
+             // @see #getVisibleKeyboardView() and
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/emoji/DynamicGridKeyboard.java b/app/src/main/java/helium314/keyboard/keyboard/emoji/DynamicGridKeyboard.java
+index 93e28f9..ed67d47 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/emoji/DynamicGridKeyboard.java
++++ b/app/src/main/java/helium314/keyboard/keyboard/emoji/DynamicGridKeyboard.java
+@@ -51,6 +51,12 @@ final class DynamicGridKeyboard extends Keyboard {
+     private List<Key> mCachedGridKeys;
+     private final ArrayList<Integer> mEmptyColumnIndices = new ArrayList<>(4);
+ 
++    /** nib os: a grid whose keys each span {@code columnSpan} emoji columns (text emoticons). */
++    public static DynamicGridKeyboard ofKeyCountSpan(SharedPreferences prefs, Keyboard templateKeyboard,
++            int maxKeyCount, int width, int columnSpan) {
++        return new DynamicGridKeyboard(prefs, templateKeyboard, maxKeyCount, false, width, false, columnSpan);
++    }
++
+     public static DynamicGridKeyboard ofKeyCount(SharedPreferences prefs, Keyboard templateKeyboard,
+             int maxKeyCount, boolean isRecents, int width) {
+         return new DynamicGridKeyboard(prefs, templateKeyboard, maxKeyCount, isRecents, width, false);
+@@ -63,6 +69,11 @@ final class DynamicGridKeyboard extends Keyboard {
+ 
+     private DynamicGridKeyboard(SharedPreferences prefs, Keyboard templateKeyboard,
+             int maxCount, boolean isRecents, int width, boolean fixedRowCount) {
++        this(prefs, templateKeyboard, maxCount, isRecents, width, fixedRowCount, 1);
++    }
++
++    private DynamicGridKeyboard(SharedPreferences prefs, Keyboard templateKeyboard,
++            int maxCount, boolean isRecents, int width, boolean fixedRowCount, int columnSpan) {
+         super(templateKeyboard);
+         // todo: would be better to keep them final and not require width, but how to properly set width of the template keyboard?
+         //  an alternative would be to always create the templateKeyboard with full width
+@@ -75,7 +86,7 @@ final class DynamicGridKeyboard extends Keyboard {
+         final int horizontalGap = Math.abs(key1.getX() - key0.getX()) - key0.getWidth();
+         final float widthScale = determineWidthScale(key0.getWidth() + horizontalGap);
+         mHorizontalGap = (int) (horizontalGap * widthScale);
+-        mHorizontalStep = (int) ((key0.getWidth() + horizontalGap) * widthScale);
++        mHorizontalStep = (int) ((key0.getWidth() + horizontalGap) * widthScale) * columnSpan;
+         mVerticalStep = (int) ((key0.getHeight() + mVerticalGap) / Math.sqrt(Settings.getValues().mKeyboardHeightScale));
+         mColumnsNum = mBaseWidth / mHorizontalStep;
+         if (spacerWidth > 0)
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiCategory.kt b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiCategory.kt
+index a5eb0d1..68cd817 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiCategory.kt
++++ b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiCategory.kt
+@@ -144,10 +144,14 @@ internal class EmojiCategory(private val context: Context, private val layoutSet
+             }
+ 
+             val keyboard = layoutSet.getKeyboard(category.element)
+-            val keyCountPerPage = computeMaxKeyCountPerPage()
++            // nib os: text emoticons take two emoji columns each
++            val span = if (category == Category.EMOTICONS) 2 else 1
++            val keyCountPerPage = computeMaxKeyCountPerPage() / span
+             val sortedKeysPages = sortKeysGrouped(keyboard.sortedKeys, keyCountPerPage)
+             for (pageId in sortedKeysPages.indices) {
+-                val tempKeyboard = DynamicGridKeyboard.ofKeyCount(prefs,
++                val tempKeyboard = if (span > 1) DynamicGridKeyboard.ofKeyCountSpan(prefs,
++                    layoutSet.getKeyboard(KeyboardElement.EMOJI_RECENTS), keyCountPerPage, currentWidth, span)
++                else DynamicGridKeyboard.ofKeyCount(prefs,
+                     layoutSet.getKeyboard(KeyboardElement.EMOJI_RECENTS),
+                     keyCountPerPage, category == Category.RECENTS, currentWidth)
+                 for (emojiKey in sortedKeysPages[pageId]) {
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiLayoutParams.kt b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiLayoutParams.kt
+index 120d29b..79cf486 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiLayoutParams.kt
++++ b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiLayoutParams.kt
+@@ -39,7 +39,9 @@ internal class EmojiLayoutParams(res: Resources) {
+         val offset = 1.25f * res.displayMetrics.density * sv.mKeyboardHeightScale // like ClipboardLayoutParams
+         val emojiListHeight = defaultKeyboardHeight - bottomRowKeyboardHeight - bottomPadding + (offset.toInt())
+         emojiListBottomMargin = 0
+-        emojiKeyboardHeight = emojiListHeight - emojiCategoryPageIdViewHeight - emojiListBottomMargin
++        emojiKeyboardHeight = if (helium314.keyboard.latin.settings.Settings.getInstance().readShowToolbarOnly())
++            3 * bottomRowKeyboardHeight // nib os: hardware keyboard: three emoji rows, nothing below
++        else emojiListHeight - emojiCategoryPageIdViewHeight - emojiListBottomMargin
+     }
+ 
+     fun setEmojiListProperties(vp: ViewPager2) {
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiPalettesView.java b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiPalettesView.java
+index 6083d92..a47360b 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiPalettesView.java
++++ b/app/src/main/java/helium314/keyboard/keyboard/emoji/EmojiPalettesView.java
+@@ -229,7 +229,9 @@ public final class EmojiPalettesView extends LinearLayout
+         // The main keyboard expands to the entire this {@link KeyboardView}.
+         final int width = ResourceUtils.getKeyboardWidth(getContext(), Settings.getValues())
+                 + getPaddingLeft() + getPaddingRight();
+-        final int height = ResourceUtils.getSecondaryKeyboardHeight(res, Settings.getValues())
++        final int height = (Settings.getInstance().readShowToolbarOnly()
++                ? new EmojiLayoutParams(res).getEmojiKeyboardHeight() // nib os: just the emoji rows
++                : ResourceUtils.getSecondaryKeyboardHeight(res, Settings.getValues()))
+                 + getPaddingTop() + getPaddingBottom();
+         mEmojiCategoryPageIndicatorView.mWidth = width;
+         setMeasuredDimension(width, height);
+@@ -237,8 +239,7 @@ public final class EmojiPalettesView extends LinearLayout
+ 
+     private void addTab(LinearLayout host, EmojiCategory.Category category) {
+         final ImageView iconView = new ImageView(getContext());
+-        mColors.setBackground(iconView, ColorType.STRIP_BACKGROUND);
+-        mColors.setColor(iconView, ColorType.EMOJI_CATEGORY);
++        helium314.keyboard.latin.common.NibStyle.INSTANCE.tab(iconView, false); // nib os
+         iconView.setScaleType(ImageView.ScaleType.CENTER);
+         iconView.setImageResource(mEmojiCategory.getCategoryTabIcon(category));
+         iconView.setContentDescription(mEmojiCategory.getAccessibilityDescription(category));
+@@ -261,6 +262,10 @@ public final class EmojiPalettesView extends LinearLayout
+         if (initialized) return;
+         mEmojiCategory.initialize();
+         mTabStrip = (LinearLayout) KeyboardSwitcher.getInstance().getEmojiTabStrip();
++        // nib os: the group tabs sit on a nib sheet edge, like the toolbar
++        mTabStrip.setBackground(helium314.keyboard.latin.common.NibStyle.INSTANCE.sheetBackground(mTabStrip, true));
++        final int nibPad = Math.round(26 * getResources().getDisplayMetrics().density); // clear of the curves
++        mTabStrip.setPadding(nibPad, 0, nibPad, 0);
+         if (Settings.getValues().isSecondaryStripVisible()) {
+             for (EmojiCategory.CategoryProperties properties : mEmojiCategory.getShownCategories()) {
+                 addTab(mTabStrip, properties.getCategory());
+@@ -364,6 +369,12 @@ public final class EmojiPalettesView extends LinearLayout
+         initialize();
+ 
+         setupBottomRowKeyboard(editorInfo, keyboardActionListener);
++        // nib os: with the hardware keyboard (toolbar only) the bottom row (ABC, delete) is spare:
++        // the emoji key closes the panel and the keyboard has delete. The page line goes too.
++        if (Settings.getInstance().readShowToolbarOnly()) {
++            findViewById(R.id.bottom_row_keyboard).setVisibility(View.GONE);
++            mEmojiCategoryPageIndicatorView.setVisibility(View.GONE);
++        }
+         final KeyDrawParams params = new KeyDrawParams();
+         params.updateParams(mEmojiLayoutParams.getBottomRowKeyboardHeight(), keyVisualAttr);
+         new EmojiLayoutParams(getResources()).setEmojiListProperties(mPager); // necessary when floating
+@@ -457,9 +468,9 @@ public final class EmojiPalettesView extends LinearLayout
+                 View current = mTabStrip.findViewWithTag(category);
+ 
+                 if (old instanceof ImageView)
+-                    Settings.getValues().mColors.setColor((ImageView) old, ColorType.EMOJI_CATEGORY);
++                    helium314.keyboard.latin.common.NibStyle.INSTANCE.tab((ImageView) old, false);
+                 if (current instanceof ImageView)
+-                    Settings.getValues().mColors.setColor((ImageView) current, ColorType.EMOJI_CATEGORY_SELECTED);
++                    helium314.keyboard.latin.common.NibStyle.INSTANCE.tab((ImageView) current, true);
+             }
+         }
+     }
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/internal/keyboard_parser/EmojiParser.kt b/app/src/main/java/helium314/keyboard/keyboard/internal/keyboard_parser/EmojiParser.kt
+index 1a5ee28..a5886d9 100644
+--- a/app/src/main/java/helium314/keyboard/keyboard/internal/keyboard_parser/EmojiParser.kt
++++ b/app/src/main/java/helium314/keyboard/keyboard/internal/keyboard_parser/EmojiParser.kt
+@@ -44,10 +44,14 @@ class EmojiParser(private val params: KeyboardParams, private val context: Conte
+         var currentX = params.mLeftPadding.toFloat()
+         val currentY = params.mTopPadding.toFloat() // no need to ever change, assignment to rows into rows is done in DynamicGridKeyboard
+ 
+-        val (keyWidth, keyHeight) = getEmojiKeyDimensions(params, context)
++        val (emojiKeyWidth, keyHeight) = getEmojiKeyDimensions(params, context)
++        // nib os: text emoticons (":-)", "(ツ)") are several characters: twice as wide, and long ones
++        // shrink to fit, instead of running into each other at emoji size.
++        val emoticons = params.mId.element == KeyboardElement.EMOJI_EMOTICONS
++        val keyWidth = if (emoticons) emojiKeyWidth * 2 else emojiKeyWidth
+ 
+         emojis.forEach { emoji ->
+-            val keyParams = parseEmojiKeyNew(emoji) ?: return@forEach
++            val keyParams = parseEmojiKeyNew(emoji, emoticons) ?: return@forEach
+             keyParams.xPos = currentX
+             keyParams.yPos = currentY
+             keyParams.mAbsoluteWidth = keyWidth
+@@ -58,14 +62,18 @@ class EmojiParser(private val params: KeyboardParams, private val context: Conte
+         return arrayListOf(row)
+     }
+ 
+-    private fun parseEmojiKeyNew(emoji: String): KeyParams? {
++    private fun parseEmojiKeyNew(emoji: String, emoticon: Boolean = false): KeyParams? {
+         if (SupportedEmojis.isUnsupported(emoji)) return null
++        // nib os: the system emoji font is black-and-white Noto Emoji, which can trail the newest
++        // Unicode release; leave out emoji it can't draw (they showed as a "NO GLYPH" box).
++        if (!emoticon && !glyphPaint.hasGlyph(emoji)) return null
+         return KeyParams(
+             emoji,
+             emoji.getCode(),
+             if (emojiPopupSpecs[emoji] != null) EMOJI_HINT_LABEL else null,
+             emojiPopupSpecs[emoji],
+-            Key.LABEL_FLAGS_FONT_NORMAL,
++            if (emoticon) Key.LABEL_FLAGS_FONT_NORMAL or Key.LABEL_FLAGS_FOLLOW_KEY_LABEL_RATIO or Key.LABEL_FLAGS_AUTO_X_SCALE
++            else Key.LABEL_FLAGS_FONT_NORMAL,
+             params
+         )
+     }
+@@ -156,3 +164,5 @@ private val emojiPopupSpecs: MutableMap<String, String> = mutableMapOf()
+ fun getEmojiDefaultVersion(emoji: String): String = emojiDefaultVersions[emoji] ?: emoji
+ fun getEmojiNeutralVersion(emoji: String): String = emojiNeutralVersions[emoji] ?: emoji
+ fun getEmojiPopupSpec(emoji: String): String? = emojiPopupSpecs[emoji]
++
++private val glyphPaint = android.graphics.Paint()
+diff --git a/app/src/main/java/helium314/keyboard/latin/common/NibStyle.kt b/app/src/main/java/helium314/keyboard/latin/common/NibStyle.kt
+new file mode 100644
+index 0000000..1aedb4e
+--- /dev/null
++++ b/app/src/main/java/helium314/keyboard/latin/common/NibStyle.kt
+@@ -0,0 +1,120 @@
++// nib os (MP01 e-ink) look for HeliBoard: see vendor/mp01/apps/heliboard-nib.patch in nib os.
++package helium314.keyboard.latin.common
++
++import android.graphics.Color
++import android.graphics.drawable.Drawable
++import android.graphics.drawable.GradientDrawable
++import android.graphics.drawable.InsetDrawable
++import android.graphics.drawable.LayerDrawable
++import android.view.Gravity
++import android.view.View
++import android.widget.ImageView
++
++object NibStyle {
++    /** Set while a panel (symbols, emoji, clipboard) floats with the dither shadow above it. */
++    @JvmField var castShadow = false
++
++    private val white = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
++
++    /** nib 1-bit dither: 0 = 6.25%, 1 = 12.5%, 2 = 25%, 3 = 50%; 2px squares on the pixel grid. */
++    private val dithers = HashMap<Int, android.graphics.Paint>()
++    fun dither(level: Int): android.graphics.Paint = dithers.getOrPut(level) {
++        val s = 2
++        val n = if (level <= 1) 8 else 4
++        val bm = android.graphics.Bitmap.createBitmap(n, n, android.graphics.Bitmap.Config.ARGB_8888)
++        for (y in 0 until s) for (x in 0 until s) {
++            bm.setPixel(x, y, Color.BLACK)
++            if (level == 3) bm.setPixel(x + s, y + s, Color.BLACK)
++            if (level == 1) bm.setPixel(x + 2 * s, y + 2 * s, Color.BLACK)
++        }
++        android.graphics.Paint().apply {
++            shader = android.graphics.BitmapShader(bm, android.graphics.Shader.TileMode.REPEAT,
++                android.graphics.Shader.TileMode.REPEAT)
++            isFilterBitmap = false
++        }
++    }
++
++    /**
++     * The nib dither shadow above a sheet: four bands, 6.25% at the top to 50% next to the sheet
++     * (at the bottom of this view), then the sheet's own corners continue at 50%.
++     */
++    class ShadowBand(context: android.content.Context) : View(context) {
++        private val share = floatArrayOf(0.33f, 0.29f, 0.21f, 0.17f) // top (sparse) to bottom (dense)
++        override fun onDraw(canvas: android.graphics.Canvas) {
++            var y = 0f
++            for (i in 0 until 4) {
++                val h = if (i == 3) height - y else share[i] * height
++                canvas.drawRect(0f, Math.round(y).toFloat(), width.toFloat(), Math.round(y + h).toFloat(), dither(i))
++                y += h
++            }
++        }
++    }
++
++    /** The top edge of a nib sheet: white, a 2dp black line across the top that curves down at
++     *  both ends (28dp) and stops there, no straight sides; optionally a dotted line along the
++     *  bottom (the emoji group tabs, before the emoji). */
++    fun sheetBackground(view: View, dottedBottom: Boolean = false): Drawable =
++        SheetTop(view.resources.displayMetrics.density, dottedBottom)
++
++    private class SheetTop(private val d: Float, private val dottedBottom: Boolean) : Drawable() {
++        private val line = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
++            color = Color.BLACK; style = android.graphics.Paint.Style.STROKE; strokeWidth = 2 * d
++        }
++        private val dot = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
++            color = Color.BLACK; style = android.graphics.Paint.Style.FILL
++        }
++        override fun draw(canvas: android.graphics.Canvas) {
++            val b = bounds
++            val s = d // half the stroke
++            val r = 28 * d
++            if (castShadow) {
++                // The dither shadow sits just above: the corners outside the curve carry its densest
++                // dots, so the sheet reads as lifted off the app instead of boxed in white.
++                canvas.drawRect(b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.top + r + s, dither(3))
++                val sheet = android.graphics.Path().apply {
++                    addRoundRect(b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.bottom.toFloat(),
++                        floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f), android.graphics.Path.Direction.CW)
++                }
++                canvas.drawPath(sheet, white)
++            } else {
++                canvas.drawColor(Color.WHITE)
++            }
++            val path = android.graphics.Path().apply {
++                moveTo(b.left + s, b.top + r)
++                arcTo(b.left + s, b.top + s, b.left + s + 2 * r, b.top + s + 2 * r, 180f, 90f, false)
++                lineTo(b.right - s - r, b.top + s)
++                arcTo(b.right - s - 2 * r, b.top + s, b.right - s, b.top + s + 2 * r, 270f, 90f, false)
++            }
++            canvas.drawPath(path, line)
++            if (dottedBottom) {
++                val y = b.bottom - 2 * d
++                var x = b.left + 16 * d
++                while (x <= b.right - 16 * d) { canvas.drawCircle(x, y, 1.1f * d, dot); x += 5 * d }
++            }
++        }
++        override fun setAlpha(alpha: Int) {}
++        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
++        @Deprecated("Deprecated in Java")
++        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
++    }
++
++    /** A tab icon: plain black, or (selected) white on a black circle. */
++    fun tab(icon: ImageView, selected: Boolean) {
++        val d = icon.resources.displayMetrics.density
++        icon.scaleType = ImageView.ScaleType.CENTER
++        icon.scaleX = 1.3f // bigger group icons: easier to hit
++        icon.scaleY = 1.3f
++        if (selected) {
++            val dot = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.BLACK) }
++            icon.background = LayerDrawable(arrayOf(dot)).apply {
++                val size = (36 / 1.3f * d).toInt() // drawn at 36dp after the 1.3 scale: fits a tab cell
++                setLayerSize(0, size, size)
++                setLayerGravity(0, Gravity.CENTER)
++            }
++            icon.setColorFilter(Color.WHITE)
++        } else {
++            icon.background = null
++            icon.setColorFilter(Color.BLACK)
++        }
++    }
++}
+diff --git a/app/src/main/java/helium314/keyboard/latin/common/NibSymbolsView.kt b/app/src/main/java/helium314/keyboard/latin/common/NibSymbolsView.kt
+new file mode 100644
+index 0000000..78bb0df
+--- /dev/null
++++ b/app/src/main/java/helium314/keyboard/latin/common/NibSymbolsView.kt
+@@ -0,0 +1,129 @@
++// nib os (MP01 e-ink): the symbols panel the hardware Sym key opens when only the toolbar shows.
++// See vendor/mp01/apps/heliboard-nib.patch in nib os.
++package helium314.keyboard.latin.common
++
++import android.content.Context
++import android.graphics.Canvas
++import android.graphics.Color
++import android.graphics.Paint
++import android.graphics.Typeface
++import android.util.TypedValue
++import android.view.Gravity
++import android.view.View
++import android.view.ViewGroup
++import android.widget.LinearLayout
++import android.widget.TextView
++
++/**
++ * Only symbols the MP01 can't type with Alt, in four groups: a nib segmented selector on top (one
++ * outlined pill, the chosen group filled black), then a 6 x 4 grid with solid lines between the
++ * cells and no key boxes. Tapping a symbol types it; the Sym key again closes the panel.
++ */
++class NibSymbolsView(context: Context, private val onSymbol: (String) -> Unit) : LinearLayout(context) {
++    private val d = resources.displayMetrics.density
++    private var group = 0
++    private val segs = ArrayList<TextView>()
++    private val grid = Grid()
++
++    init {
++        orientation = VERTICAL
++        // Its own nib sheet (curved top line): the suggestion strip is hidden while it shows.
++        background = NibStyle.sheetBackground(this)
++        setPadding(dp(16), dp(16), dp(16), dp(10))
++        addView(selector(), LayoutParams(LayoutParams.MATCH_PARENT, dp(44)).apply { bottomMargin = dp(8) })
++        addView(grid, LayoutParams(LayoutParams.MATCH_PARENT, dp(ROW_DP * ROWS)))
++        show(0)
++    }
++
++    private fun dp(v: Int) = (v * d).toInt()
++
++    private fun selector(): View {
++        val row = LinearLayout(context)
++        row.background = android.graphics.drawable.GradientDrawable().apply {
++            cornerRadius = 22 * d; setColor(Color.WHITE); setStroke(dp(2), Color.BLACK)
++        }
++        row.setPadding(dp(3), dp(3), dp(3), dp(3))
++        GROUPS.forEachIndexed { i, (name, _) ->
++            val t = TextView(context)
++            t.text = name
++            t.gravity = Gravity.CENTER
++            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
++            t.typeface = Typeface.create(Typeface.DEFAULT, 600, false)
++            t.setOnClickListener { show(i) }
++            segs.add(t)
++            row.addView(t, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
++        }
++        return row
++    }
++
++    private fun show(i: Int) {
++        group = i
++        segs.forEachIndexed { j, t ->
++            val on = j == i
++            t.setTextColor(if (on) Color.WHITE else Color.BLACK)
++            t.background = if (on) android.graphics.drawable.GradientDrawable().apply {
++                cornerRadius = 19 * d; setColor(Color.BLACK)
++            } else null
++        }
++        grid.set(GROUPS[i].second)
++    }
++
++    /** 6 x 4 cells of big symbols, solid 2dp lines between them (none around the outside). */
++    private inner class Grid : ViewGroup(context) {
++        private val line = Paint().apply { color = Color.BLACK; strokeWidth = 2 * d }
++        private val cells = ArrayList<TextView>()
++
++        init {
++            setWillNotDraw(false)
++            repeat(COLS * ROWS) {
++                val t = TextView(context)
++                t.gravity = Gravity.CENTER
++                t.setTextColor(Color.BLACK)
++                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
++                t.includeFontPadding = false
++                t.setOnClickListener { v -> (v as TextView).text?.toString()?.takeIf { it.isNotEmpty() }?.let(onSymbol) }
++                cells.add(t)
++                addView(t)
++            }
++        }
++
++        fun set(symbols: String) {
++            val list = symbols.split(' ').filter { it.isNotEmpty() }
++            cells.forEachIndexed { i, t -> t.text = list.getOrNull(i) ?: "" }
++        }
++
++        override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
++            val w = (r - l) / COLS.toFloat()
++            val h = (b - t) / ROWS.toFloat()
++            cells.forEachIndexed { i, c ->
++                val x = (i % COLS * w).toInt()
++                val y = (i / COLS * h).toInt()
++                c.measure(MeasureSpec.makeMeasureSpec(w.toInt(), MeasureSpec.EXACTLY),
++                    MeasureSpec.makeMeasureSpec(h.toInt(), MeasureSpec.EXACTLY))
++                c.layout(x, y, x + w.toInt(), y + h.toInt())
++            }
++        }
++
++        override fun onDraw(canvas: Canvas) {
++            val w = width / COLS.toFloat()
++            val h = height / ROWS.toFloat()
++            val inset = 6 * d
++            for (c in 1 until COLS) canvas.drawLine(c * w, inset, c * w, height - inset, line)
++            for (r in 1 until ROWS) canvas.drawLine(inset, r * h, width - inset, r * h, line)
++        }
++    }
++
++    companion object {
++        private const val COLS = 6
++        private const val ROWS = 4
++        private const val ROW_DP = 54
++
++        /** Alt already gives digits and @ % = : ! ; \ " , ? # $ & _ + * - */
++        private val GROUPS = listOf(
++            "common" to "( ) / ' [ ] { } < > ~ ` ^ | … — • ° « » ¿ ¡ § ©",
++            "math" to "− × ÷ ≠ ≈ ± ≤ ≥ ‰ √ ∞ π ∑ ∆ µ ¹ ² ³ ½ ¼ ¾ ⅓ ∫ ∂",
++            "arrows" to "← → ↑ ↓ ↔ ↕ ⇐ ⇒ ⇑ ⇓ ⇔ ↩ ↪ ↻ ↺ ➜ ▲ ▼ ◀ ▶ ★ ☆ ✓ ✗",
++            "money" to "€ £ ¥ ¢ ₹ ₩ ₽ ₺ ₪ ₫ ₱ ฿ ₦ ₴ ₿ ₣ ₡ ₲ ₵ ¤ ® ™ № ℃",
++        )
++    }
++}
+diff --git a/app/src/main/java/helium314/keyboard/latin/suggestions/SuggestionStripView.kt b/app/src/main/java/helium314/keyboard/latin/suggestions/SuggestionStripView.kt
+index e662b8d..0256598 100644
+--- a/app/src/main/java/helium314/keyboard/latin/suggestions/SuggestionStripView.kt
++++ b/app/src/main/java/helium314/keyboard/latin/suggestions/SuggestionStripView.kt
+@@ -95,14 +95,20 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
+ 
+         val colors = Settings.getValues().mColors
+         colors.setBackground(this, ColorType.STRIP_BACKGROUND)
++        nibOutline()
+         repeat(SuggestedWords.MAX_SUGGESTIONS) {
+             val word = TextView(context, null, R.attr.suggestionWordStyle)
+             word.contentDescription = resources.getString(R.string.spoken_empty_suggestion)
+             word.setOnClickListener(this)
+             word.setOnLongClickListener(this)
+             colors.setBackground(word, ColorType.STRIP_BACKGROUND)
++            // nib os: suggestions read as choices: bigger and semi-bold
++            word.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
++            if (android.os.Build.VERSION.SDK_INT >= 28)
++                word.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 600, false)
+             wordViews.add(word)
+             val divider = inflater.inflate(R.layout.suggestion_divider, null)
++            (divider as? android.widget.ImageView)?.setImageDrawable(NibDottedDivider(resources.displayMetrics.density))
+             dividerViews.add(divider)
+             val info = TextView(context, null, R.attr.suggestionWordStyle)
+             info.setTextColor(colors.get(ColorType.KEY_TEXT))
+@@ -555,3 +561,37 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
+         private val TAG = SuggestionStripView::class.java.simpleName
+     }
+ }
++
++/** nib os: the strip as the top edge of a nib sheet (see NibStyle). */
++private fun SuggestionStripView.nibOutline() {
++    val d = resources.displayMetrics.density
++    background = helium314.keyboard.latin.common.NibStyle.sheetBackground(this)
++    setPadding((16 * d).toInt(), (4 * d).toInt(), (16 * d).toInt(), 0)
++}
++
++/** nib os: a vertical dotted line between suggestions (the nib separator). */
++class NibDottedDivider(private val density: Float) : Drawable() {
++    private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
++        color = Color.BLACK
++        style = android.graphics.Paint.Style.FILL
++    }
++    override fun draw(canvas: android.graphics.Canvas) {
++        val b = bounds
++        val r = 1.1f * density
++        val gap = 5f * density
++        val cx = b.exactCenterX()
++        var y = b.top + b.height() * 0.22f
++        val end = b.bottom - b.height() * 0.22f
++        while (y <= end) {
++            canvas.drawCircle(cx, y, r, paint)
++            y += gap
++        }
++    }
++    override fun getIntrinsicWidth() = (9 * density).toInt()
++    override fun getIntrinsicHeight() = (30 * density).toInt()
++    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
++    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { paint.colorFilter = colorFilter }
++    @Deprecated("Deprecated in Java")
++    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
++}
++
+diff --git a/app/src/main/res/layout/suggestions_strip.xml b/app/src/main/res/layout/suggestions_strip.xml
+index ee2f85e..58ea302 100644
+--- a/app/src/main/res/layout/suggestions_strip.xml
++++ b/app/src/main/res/layout/suggestions_strip.xml
+@@ -24,7 +24,7 @@
+             android:layout_gravity="center_vertical"
+             android:layout_weight="0"
+             android:layout_marginStart="1dp"
+-            android:background="@drawable/toolbar_expand_key_background"
++            android:background="@android:color/transparent"
+             style="?attr/suggestionWordStyle"
+             android:contentDescription="@string/more_keys_strip_description" />
+         <HorizontalScrollView
