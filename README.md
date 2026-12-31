@@ -9,10 +9,11 @@ no animations, big touch targets, and settings that fit the hardware.
 > **Unofficial.** Not made by or affiliated with Minimal Company. Installing it erases your phone.
 > Be sure to read the whole guide first, and make a backup.
 
-<!-- screenshot row: home · quick settings · nib settings · lock screen -->
-| Home | Quick settings | nib settings | Lock screen |
+| Refresh panel | Quick settings | Settings | Lock screen |
 |---|---|---|---|
-| ![](screenshots/home.png) | ![](screenshots/quick-settings.png) | ![](screenshots/nib-settings.png) | ![](screenshots/lock.png) |
+| ![](screenshots/refresh-panel.png) | ![](screenshots/quick-settings.png) | ![](screenshots/settings.png) | ![](screenshots/lock.png) |
+
+**See more:** [Before and after](docs/before-after.md), Minimal's Android next to nib os.
 
 ## What's different
 
@@ -57,7 +58,15 @@ no animations, big touch targets, and settings that fit the hardware.
 - Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)).
 
 ## How-to guides
-See [docs/](docs/README.md): the refresh panel, the Light panel, Ink and Paper, and the keys.
+- [nib settings](docs/nib-settings.md): where everything lives
+- [The refresh panel](docs/refresh-panel.md): how the screen redraws, per app
+- [Front light, warmth and keyboard light](docs/light.md)
+- [Ink and Paper](docs/ink-and-paper.md): sharper apps, and dark apps turned light
+- [Quick settings and notifications](docs/quick-settings.md)
+- [App cards](docs/app-cards.md): your recent apps
+- [Symbols and emoji](docs/keyboard.md)
+- [Keys and buttons](docs/keys.md)
+- [Before and after](docs/before-after.md)
 
 ## How to Install
 
