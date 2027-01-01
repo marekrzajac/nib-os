@@ -1,0 +1,6 @@
+id=nib_cast_hotfix
+name=nib Cast hotfix
+version=0.3.19-cast2
+versionCode=2
+author=nib os
+description=Adds Google Cast to microG on nib os 1.2 or newer, using the not yet merged microG Cast fix. Turns itself off once nib os ships a microG with Cast built in.

@@ -1,0 +1,13 @@
+nib Cast hotfix 0.3.19-cast2 (optional Magisk module for nib os 1.2 or newer)
+
+Contains microG Services (com.google.android.gms) and microG Companion (com.android.vending),
+built from microG GmsCore v0.3.19.252432 with pull request 4001 applied
+("Cast: Implement sessions for apps using the Cast framework" by Schnillonski, commit 0858f11e):
+https://github.com/microg/GmsCore/pull/4001
+
+Changes from official microG 0.3.19: only that pull request. The apps are signed with the nib os
+Cast hotfix key instead of microG's key, so they are not official microG builds.
+
+microG is licensed under the Apache License 2.0 (LICENSE-microG.txt).
+Source: https://github.com/microg/GmsCore (tag v0.3.19.252432 + the pull request above).
+Not made by or affiliated with the microG project.

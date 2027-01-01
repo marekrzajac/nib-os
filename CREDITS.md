@@ -30,6 +30,7 @@ source), except HeliBoard, which carries a small nib patch.
 | Aurora Store | 4.8.6 | GPL-3.0 | gitlab.com/AuroraOSS/AuroraStore |
 | Firefox | 162.0.2 | MPL-2.0 | archive.mozilla.org (Firefox trademarks are Mozilla's) |
 | microG Services and Companion | 0.3.19 | Apache-2.0 | github.com/microg/GmsCore |
+| microG Cast fix (optional nib Cast hotfix) | pull request 4001, by Schnillonski | Apache-2.0 | github.com/microg/GmsCore/pull/4001 |
 | Seedvault | (LineageOS build) | Apache-2.0 | github.com/seedvault-app/seedvault |
 
 Source for the GPL apps is at each project, at the version listed. Our HeliBoard changes are in

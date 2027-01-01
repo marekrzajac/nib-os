@@ -59,6 +59,7 @@ no animations, big touch targets, and settings that fit the hardware.
 - Seedvault backups: bring your apps over from Minimal's Android (experimental, see Known quirks). It did work for me!
 - Optional: install Magisk for root, straight from the OrangeFox recovery.
 - Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)).
+- Optional: Google Cast to Chromecast and Google speakers, with the nib Cast hotfix ([guide](docs/cast-hotfix.md)).
 
 ## How-to guides
 - [nib settings](docs/nib-settings.md): where everything lives
@@ -80,7 +81,7 @@ You'll need a few things: an unlocked bootloader, **OrangeFox for the MP01** ([o
 2. On Minimal's Android, remove your Google account and screen lock first. That keeps Google's
    factory reset protection (FRP) from asking for your old PIN after the install.
 3. Flash OrangeFox for the MP01 to `vendor_boot_a` (steps in the [orangefox-mp01 repo](https://github.com/marekrzajac/orangefox-mp01)).
-4. Copy `nibos-17-v1.1-mp01-flashable.zip` (from [Releases](../../releases)) to a microSD card (internal storage gets wiped in step 5).
+4. Copy `nibos-17-v1.2-mp01-flashable.zip` (from [Releases](../../releases)) to a microSD card (internal storage gets wiped in step 5).
 5. In OrangeFox: **Install** the zip, then **Wipe → Format Data**.
 6. Reboot, go through setup, and restore your Seedvault backup if you have one saved somewhere else - not on the internal storage you just wiped.
 
@@ -98,6 +99,8 @@ Future updating: install the new zip in OrangeFox; no wipe needed!
   to get it from Aurora Store.
 
 ## Known quirks
+- microG can't cast on its own yet. The optional [nib Cast hotfix](docs/cast-hotfix.md) adds it, as long as
+  Play Integrity Fork is switched off.
 - Google Wallet tap to pay isn't possible on a microg phone, without exploring community fixes for Google Wallet Root Fix & Strong Integrity: it needs Google's Device integrity, which expects a locked bootloader ([more](GAPPS.md#about-google-wallet-tap-to-pay)).
 - Seedvault restore is experimental: some apps come back without their sign-ins or notification
   permission. Check those apps after restoring.

@@ -9,4 +9,5 @@
 - [App cards](app-cards.md): your recent apps, without swipes.
 - [Symbols and emoji](keyboard.md): the symbols and emoji panels.
 - [Android Auto](android-auto.md): set it up and connect to the car, wired or wireless.
+- [Google Cast](cast-hotfix.md): the optional hotfix that lets you cast to speakers and TVs.
 - [Keys and buttons](keys.md): the side key, alt and emoji keys, and the buttons below the screen.
