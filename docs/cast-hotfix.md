@@ -4,6 +4,8 @@ microG, which stands in for Google Play services on nib os, can't cast yet. A fi
 ([microG pull request 4001](https://github.com/microg/GmsCore/pull/4001), by Schnillonski) but isn't part
 of microG yet. The **nib Cast hotfix** lets you use it now, and steps aside once microG catches up.
 
+Other ways to cast, and how microG compares with Google apps: [microG or Google apps?](microg-or-google.md)
+
 ## What it is
 A Magisk module with microG 0.3.19 plus that Cast fix, and nothing else changed. It lays these over the
 microG that comes with nib os, so switching it off brings back official microG straight away.

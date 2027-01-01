@@ -58,7 +58,8 @@ no animations, big touch targets, and settings that fit the hardware.
 - No Google apps preinstalled. microG, Aurora Store, Droid-ify, Firefox and inkOS (home) are included.
 - Seedvault backups: bring your apps over from Minimal's Android (experimental, see Known quirks). It did work for me!
 - Optional: install Magisk for root, straight from the OrangeFox recovery.
-- Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)).
+- Optional: install Google apps as a separate add-on ([GAPPS.md](GAPPS.md)). Not sure? See
+  [microG or Google apps?](docs/microg-or-google.md)
 - Optional: Google Cast to Chromecast and Google speakers, with the nib Cast hotfix ([guide](docs/cast-hotfix.md)).
 
 ## How-to guides
