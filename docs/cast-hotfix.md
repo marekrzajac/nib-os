@@ -23,7 +23,7 @@ Good to know before you install:
   can't work while it's on. The hotfix warns you if that happens.
 
 ## Install
-1. Download `nib-cast-hotfix-0.3.19-cast2.zip` from [Releases](../../../releases).
+1. Download `nib-cast-hotfix-v1.zip` from [Releases](../../../releases).
 2. In **Magisk › Modules › Install from storage**, pick the zip.
 3. Restart. Open an app with a Cast button, such as TIDAL, and pick your speaker or TV.
 
