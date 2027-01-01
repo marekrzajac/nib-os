@@ -72,6 +72,8 @@ no animations, big touch targets, and settings that fit the hardware.
 - [Symbols and emoji](docs/keyboard.md)
 - [Keys and buttons](docs/keys.md)
 - [Android Auto](docs/android-auto.md)
+- [Google Cast](docs/cast-hotfix.md): the optional hotfix
+- [microG or Google apps?](docs/microg-or-google.md)
 - [Before and after](docs/before-after.md)
 
 ## How to Install
